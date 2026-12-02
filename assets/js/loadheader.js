@@ -1,7 +1,12 @@
+// Basis-Pfad der Seite (funktioniert auf Root-Domain und unter /ITLernen/)
+const SITE_BASE = new URL('../../', document.currentScript.src).href;
+
 function loadHeader() {
-    fetch('/header.html')
+    fetch(SITE_BASE + 'header.html')
         .then(response => response.text())
         .then(data => {
+            // Root-absolute Pfade im Header auf den Basis-Pfad umbiegen
+            data = data.replace(/(href|src)="\/(?!\/)/g, '$1="' + SITE_BASE);
 
             window.addEventListener("scroll", function () {
                 let header = document.querySelector(".header");

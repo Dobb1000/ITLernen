@@ -151,7 +151,7 @@
 <footer id="footer" class="footer">
   <div class="container copyright text-center mt-4">
     <p>© <span>Copyright</span> <strong class="px-1 sitename">ITLernen</strong> <span>All Rights Reserved</span></p>
-      <p><a  href="/impressum.html">Impressum</a></p> <div class="credits">
+      <p><a  href="impressum.html">Impressum</a></p> <div class="credits">
       Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
     </div>
   </div>
@@ -189,7 +189,7 @@
         if (!response.ok) {
           throw new Error(`HTTP error! Status: ${response.status}`);
         }
-        return await response.text();
+        return (await response.text()).replace(/(src|href)=(["'])\/(?!\/)/g, "$1=$2" + "");
       } catch (error) {
         console.error("Fehler beim Laden der Markdown-Datei:", error);
         return "Fehler beim Laden der Datei.";
